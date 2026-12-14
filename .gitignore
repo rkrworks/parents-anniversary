@@ -4,3 +4,5 @@ Thumbs.db
 shots/
 .taste-skill/
 node_modules/
+
+.vercel
