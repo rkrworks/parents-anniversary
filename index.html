@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Happy Anniversary, Mom &amp; Dad</title>
+  <meta name="description" content="A heartfelt wedding anniversary keepsake celebrating your love, partnership, and the warm home you built together.">
+  <meta name="theme-color" content="#FAF7F2">
+
+  <!-- Open Graph / WhatsApp & Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Happy Anniversary, Mom &amp; Dad">
+  <meta property="og:description" content="Celebrating your love, partnership, and the home you built together.">
+  <meta property="og:image" content="./assets/parents.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="853">
+  <meta property="og:image:alt" content="Portrait of Mom and Dad together">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Happy Anniversary, Mom &amp; Dad">
+  <meta name="twitter:description" content="Celebrating your love, partnership, and the home you built together.">
+  <meta name="twitter:image" content="./assets/parents.jpg">
+
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+
+  <!-- Google Fonts: Cormorant Garamond + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css">
+
+  <!-- Prepare restrained entrance animation before first paint, with safe fallback -->
+  <script>
+    (function () {
+      var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!prefersReduced) {
+        document.documentElement.classList.add("js-enabled");
+        setTimeout(function () {
+          document.documentElement.classList.add("is-ready");
+        }, 450);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#letter">Skip to anniversary letter</a>
+
+  <canvas class="confetti-canvas" id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <main>
+    <!-- 1. Hero Section -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="wrap hero__inner">
+        <p class="eyebrow reveal reveal-d1" id="hero-eyebrow">Happy Anniversary</p>
+
+        <div class="photo-mat reveal reveal-d2 reveal-photo">
+          <div class="photo-frame">
+            <img
+              class="photo-frame__img"
+              id="hero-photo"
+              src="./assets/parents.jpg"
+              alt="Portrait of Mom and Dad together"
+              width="1280"
+              height="853"
+              fetchpriority="high"
+              decoding="async"
+            >
+          </div>
+        </div>
+
+        <h1 class="hero__heading reveal reveal-d3" id="hero-heading">
+          Happy Anniversary, <span id="parents-names">Mom &amp; Dad</span>
+        </h1>
+      </div>
+
+      <a class="scroll-cue reveal reveal-d4" href="#letter" aria-label="Scroll to read the anniversary letter">
+        <span>Read Note</span>
+        <span class="scroll-cue__line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- 2. Heartfelt Message Card -->
+    <section class="letter-section" id="letter" aria-labelledby="letter-salutation">
+      <div class="wrap">
+        <article class="letter-card">
+          <div class="letter-card__ornament" aria-hidden="true">
+            <span class="letter-card__rule"></span>
+            <span class="letter-card__tag">A Note for You</span>
+          </div>
+
+          <h2 class="letter-card__salutation" id="letter-salutation">Dear Mom &amp; Dad,</h2>
+
+          <div class="letter-card__body" id="letter-body">
+            <p>
+              Every year together writes a quieter, deeper kind of love story—one built not just on big milestones, but on a thousand ordinary mornings, shared laughter across the table, and the steady way you have always stood beside each other.
+            </p>
+            <p>
+              Thank you for turning our house into a warm, welcoming home, and for teaching us by example what patience, kindness, and lifelong partnership truly look like.
+            </p>
+            <p>
+              May the years ahead bring you unhurried mornings, good health, new memories to treasure, and every bit of joy you have so generously given to all of us.
+            </p>
+          </div>
+
+          <p class="letter-card__closing" id="letter-closing">With endless gratitude and love,</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Interactive Celebration Moment -->
+    <section class="celebrate-section" aria-label="Celebration toast">
+      <div class="wrap celebrate-box">
+        <button class="toast-btn" id="toast-button" type="button" aria-expanded="false" aria-controls="blessing-box">
+          <span class="toast-btn__dot" aria-hidden="true"></span>
+          <span id="toast-button-label">Send a Toast</span>
+        </button>
+
+        <div class="blessing" id="blessing-box" role="status" aria-live="polite" hidden>
+          <p class="blessing__quote" id="blessing-quote">
+            Here is to the love that built our home, the laughter that fills it, and all the bright years still waiting ahead of you.
+          </p>
+          <p class="blessing__sub" id="blessing-sub">Cheers to the two of you — today and always.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 4. Minimal Footer -->
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <p class="site-footer__signoff" id="footer-signoff">With all our love — Your Family</p>
+      <p class="site-footer__date" id="footer-date">December 14, 2026</p>
+    </div>
+  </footer>
+
+  <!-- Editable configuration loaded first, then interactive application logic -->
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
