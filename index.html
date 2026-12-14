@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Happy 20th Anniversary, Mom &amp; Dad!</title>
-  <meta name="description" content="Celebrating 20 years of love and togetherness — a heartfelt wedding anniversary keepsake for Mom and Dad from Kaushik.">
+  <meta name="description" content="Celebrating 20 years of love and togetherness — an interactive wedding anniversary keepsake for Mom and Dad from Kaushik.">
   <meta name="theme-color" content="#FAF7F2">
 
   <!-- Open Graph / WhatsApp & Social Sharing -->
@@ -16,7 +16,7 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1024">
   <meta property="og:image:height" content="768">
-  <meta property="og:image:alt" content="Mom and Dad smiling together at the maritime heritage museum">
+  <meta property="og:image:alt" content="Mom and Dad smiling together beside a wooden ship model at the museum">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
@@ -33,7 +33,6 @@
 
   <link rel="stylesheet" href="./styles.css">
 
-  <!-- Prepare restrained entrance animation before first paint, with safe fallback -->
   <script>
     (function () {
       var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -53,9 +52,8 @@
 
   <main>
     <!-- 1. Hero Section -->
-    <section class="hero" aria-labelledby="hero-heading">
+    <section class="hero" id="hero" aria-labelledby="hero-heading">
       <div class="wrap hero__shell">
-        <!-- Subtle Top Corner Filigrees -->
         <svg class="corner-ornament corner-ornament--left" viewBox="0 0 80 80" fill="none" aria-hidden="true">
           <path d="M4 62V16C4 9.373 9.373 4 16 4h46" stroke="currentColor" stroke-width="1.1"/>
           <path d="M4 34c8-1 13-6 14-14M18 4c2 9 9 14 18 14M9 9c5 0 9 4 9 9" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
@@ -77,7 +75,7 @@
           <p class="hero__subtitle reveal reveal-d2" id="hero-subtitle">With all my love, Kaushik</p>
         </header>
 
-        <!-- Framed Portrait with Delicate Botanical Line Art -->
+        <!-- Gilded Portrait Frame + Botanical Sprigs -->
         <div class="hero__frame-stage reveal reveal-d3 reveal-photo">
           <svg class="botanical-sprig botanical-sprig--tr" viewBox="0 0 140 120" fill="none" aria-hidden="true">
             <path d="M18 98C44 82 72 56 108 18" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
@@ -102,7 +100,7 @@
                   class="photo-frame__img"
                   id="hero-photo"
                   src="./assets/parents.jpg"
-                  alt="Mom and Dad smiling together at the maritime heritage museum"
+                  alt="Mom and Dad smiling together beside a wooden ship model at the museum"
                   width="1024"
                   height="768"
                   fetchpriority="high"
@@ -118,117 +116,203 @@
             Twenty years of laughter, sacrifices, and unconditional love. You built our world.
           </p>
         </div>
-      </div>
 
-      <a class="scroll-cue reveal reveal-d4" href="#letter" aria-label="Scroll to read the anniversary note and memories">
-        <span>Read Note</span>
-        <span class="scroll-cue__line" aria-hidden="true"></span>
-      </a>
-    </section>
-
-    <!-- 2. Heartfelt Message Card -->
-    <section class="letter-section" id="letter" aria-labelledby="letter-salutation">
-      <div class="wrap">
-        <article class="letter-card">
-          <h2 class="letter-card__salutation" id="letter-salutation">To my dearest Mom &amp; Dad &mdash;</h2>
-
-          <div class="letter-card__body" id="letter-body">
-            <p>
-              Today marks 20 years of your beautiful journey together. Thank you for showing me what true partnership, devotion, and boundless love look like. I am so incredibly grateful and happy to be your son. Here&rsquo;s to twenty years and a lifetime more!
-            </p>
-          </div>
-
-          <p class="letter-card__closing" id="letter-closing">&mdash; With all my love, Kaushik</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- 3. Two Decades of Memories -->
-    <section class="memories-section" id="memories" aria-labelledby="memories-heading">
-      <div class="wrap">
-        <h2 class="memories__heading" id="memories-heading">Two Decades of Memories</h2>
-        <div class="memories-grid" id="memories-grid">
-          <button class="memory-card" type="button" data-index="0">
-            <div class="memory-card__media">
-              <img
-                class="memory-card__img"
-                src="./assets/parents.jpg"
-                alt="Mom and Dad standing together beside a wooden ship model at the museum"
-                width="1024"
-                height="768"
-                loading="lazy"
-                decoding="async"
-                style="object-position: center 20%"
-              >
-            </div>
-            <span class="memory-card__caption">Exploring Together</span>
+        <div class="hero__actions reveal reveal-d4">
+          <button class="story-launch-btn" id="hero-story-btn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <polygon points="8,5 19,12 8,19" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            </svg>
+            <span>Play Story Mode</span>
           </button>
-
-          <button class="memory-card" type="button" data-index="1">
-            <div class="memory-card__media">
-              <img
-                class="memory-card__img"
-                src="./assets/parents-flight.jpg"
-                alt="Mom and Dad smiling together on a flight"
-                width="1024"
-                height="768"
-                loading="lazy"
-                decoding="async"
-                style="object-position: center top"
-              >
-            </div>
-            <span class="memory-card__caption">Our Travel Adventures</span>
-          </button>
-
-          <button class="memory-card" type="button" data-index="2">
-            <div class="memory-card__media">
-              <img
-                class="memory-card__img"
-                src="./assets/parents-meal.jpg"
-                alt="Mom and Dad enjoying a traditional banana leaf meal together"
-                width="768"
-                height="1024"
-                loading="lazy"
-                decoding="async"
-                style="object-position: center 28%"
-              >
-            </div>
-            <span class="memory-card__caption">Cherished Everyday Meals</span>
-          </button>
-
-          <button class="memory-card" type="button" data-index="3">
-            <div class="memory-card__media">
-              <img
-                class="memory-card__img"
-                src="./assets/parents-airport.jpg"
-                alt="Mom and Dad smiling side by side at the airport"
-                width="1024"
-                height="768"
-                loading="lazy"
-                decoding="async"
-                style="object-position: center 22%"
-              >
-            </div>
-            <span class="memory-card__caption">Always Side by Side</span>
-          </button>
+          <a class="scroll-cue" href="#milestones" aria-label="Scroll to explore anniversary memories">
+            <span>Explore Memories</span>
+            <span class="scroll-cue__line" aria-hidden="true"></span>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- 4. Interactive Celebration Moment -->
-    <section class="celebrate-section" aria-label="Celebration toast">
+    <!-- 2. Live "20 Years Together" Counter + Fun Stats -->
+    <section class="milestones-section" id="milestones" aria-labelledby="milestones-heading">
+      <div class="wrap">
+        <div class="section-header">
+          <p class="section-kicker">Time Together</p>
+          <h2 class="section-heading" id="milestones-heading">Every Day Still Counting</h2>
+        </div>
+
+        <div class="live-counter" aria-label="Live time together counter">
+          <div class="counter-cell">
+            <span class="counter-cell__val" id="cnt-years">20</span>
+            <span class="counter-cell__lbl">Years</span>
+          </div>
+          <div class="counter-cell">
+            <span class="counter-cell__val" id="cnt-days">00</span>
+            <span class="counter-cell__lbl">Days</span>
+          </div>
+          <div class="counter-cell">
+            <span class="counter-cell__val" id="cnt-hours">00</span>
+            <span class="counter-cell__lbl">Hours</span>
+          </div>
+          <div class="counter-cell">
+            <span class="counter-cell__val" id="cnt-mins">00</span>
+            <span class="counter-cell__lbl">Minutes</span>
+          </div>
+        </div>
+
+        <div class="stats-grid" id="stats-grid"></div>
+      </div>
+    </section>
+
+    <!-- 3. Interactive Tap-to-Open Wax-Sealed Anniversary Envelope -->
+    <section class="letter-section" id="letter" aria-labelledby="letter-section-heading">
+      <div class="wrap">
+        <div class="section-header section-header--center">
+          <p class="section-kicker">From Kaushik</p>
+          <h2 class="section-heading" id="letter-section-heading">An Anniversary Letter</h2>
+        </div>
+
+        <div class="envelope-stage" id="envelope-stage">
+          <div class="envelope" id="envelope-card">
+            <div class="envelope__back" aria-hidden="true"></div>
+            <div class="envelope__flap" aria-hidden="true"></div>
+            <div class="envelope__pocket" aria-hidden="true"></div>
+
+            <button
+              class="envelope__trigger"
+              id="envelope-open-btn"
+              type="button"
+              aria-expanded="false"
+              aria-controls="letter-paper"
+            >
+              <span class="wax-seal" aria-hidden="true">20</span>
+              <span class="envelope__prompt">Tap to open your letter</span>
+            </button>
+          </div>
+
+          <article class="letter-card" id="letter-paper" hidden>
+            <h3 class="letter-card__salutation" id="letter-salutation">To my dearest Mom &amp; Dad &mdash;</h3>
+            <div class="letter-card__body" id="letter-body"></div>
+            <p class="letter-card__closing" id="letter-closing">&mdash; With all my love, Kaushik</p>
+            <button class="letter-close-btn" id="envelope-close-btn" type="button">Seal Envelope</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. "Memory Shuffle" Polaroid Card Stack -->
+    <section class="shuffle-section" id="shuffle" aria-labelledby="shuffle-heading">
+      <div class="wrap">
+        <div class="section-header section-header--center">
+          <p class="section-kicker">Tap or Swipe</p>
+          <h2 class="section-heading" id="shuffle-heading">Memory Shuffle</h2>
+        </div>
+
+        <div class="polaroid-stage">
+          <div class="polaroid-stack" id="polaroid-stack" aria-live="polite">
+            <div class="polaroid-backdrop polaroid-backdrop--1" aria-hidden="true"></div>
+            <div class="polaroid-backdrop polaroid-backdrop--2" aria-hidden="true"></div>
+            <button class="polaroid-card" id="polaroid-card" type="button" aria-label="Tap to deal next random memory photo">
+              <div class="polaroid-card__frame">
+                <img class="polaroid-card__img" id="polaroid-img" src="./assets/parents-meal.jpg" alt="" decoding="async">
+              </div>
+              <div class="polaroid-card__meta">
+                <span class="polaroid-card__tag" id="polaroid-tag">Candid &amp; Funny</span>
+                <p class="polaroid-card__caption" id="polaroid-caption">Cherished banana-leaf feast</p>
+              </div>
+            </button>
+          </div>
+
+          <div class="shuffle-controls">
+            <button class="shuffle-btn" id="shuffle-btn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Shuffle Memory</span>
+            </button>
+            <button class="shuffle-expand-btn" id="shuffle-expand-btn" type="button">View Full Size</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Featured Video Moment Card -->
+    <section class="video-section" id="video-moment" aria-labelledby="video-heading">
+      <div class="wrap">
+        <div class="section-header">
+          <p class="section-kicker">In Motion</p>
+          <h2 class="section-heading" id="video-heading">Across the Backwaters Together</h2>
+        </div>
+
+        <button class="video-card" id="video-open-btn" type="button" aria-label="Play anniversary video clip">
+          <div class="video-card__media">
+            <img
+              class="video-card__poster"
+              id="video-poster"
+              src="./assets/video/anniversary-poster.jpg"
+              alt="Mom and Dad riding on the Kochi Water Metro boat"
+              width="1280"
+              height="960"
+              loading="lazy"
+              decoding="async"
+            >
+            <span class="video-card__play" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <polygon points="8,5 20,12 8,19" fill="currentColor"/>
+              </svg>
+            </span>
+          </div>
+          <div class="video-card__body">
+            <p class="video-card__caption" id="video-caption">
+              A quiet, breezy Water Metro ride &mdash; watching the water go by side by side.
+            </p>
+            <span class="video-card__cta">Watch Clip (14s)</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- 6. Interactive Masonry Gallery + Filter Pills -->
+    <section class="gallery-section" id="gallery" aria-labelledby="gallery-heading">
+      <div class="wrap wrap--wide">
+        <div class="gallery-topbar">
+          <div>
+            <p class="section-kicker">Curated Album</p>
+            <h2 class="section-heading" id="gallery-heading">Two Decades of Memories</h2>
+          </div>
+          <button class="story-pill-btn" id="gallery-story-btn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <polygon points="8,5 19,12 8,19" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            </svg>
+            <span>Story Mode</span>
+          </button>
+        </div>
+
+        <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Filter gallery photos by category">
+          <button class="filter-pill is-active" type="button" role="tab" aria-selected="true" data-filter="All">All (37)</button>
+          <button class="filter-pill" type="button" role="tab" aria-selected="false" data-filter="Candid & Funny">Candid &amp; Funny</button>
+          <button class="filter-pill" type="button" role="tab" aria-selected="false" data-filter="Travel">Travel</button>
+          <button class="filter-pill" type="button" role="tab" aria-selected="false" data-filter="Family">Family</button>
+          <button class="filter-pill" type="button" role="tab" aria-selected="false" data-filter="Classic">Classic</button>
+        </div>
+
+        <div class="masonry-grid" id="masonry-grid"></div>
+      </div>
+    </section>
+
+    <!-- 7. Celebration Confetti & Floating Hearts Trigger -->
+    <section class="celebrate-section" id="celebrate" aria-label="Celebration toast">
       <div class="wrap celebrate-box">
         <button class="toast-btn" id="toast-button" type="button" aria-expanded="false" aria-controls="blessing-box">
           <svg class="toast-btn__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M12 3l1.8 4.4L18.2 9l-4.4 1.6L12 15l-1.8-4.4L5.8 9l4.4-1.6L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
             <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
           </svg>
-          <span id="toast-button-label">Tap to Celebrate</span>
+          <span id="toast-button-label">Celebrate 20 Years</span>
         </button>
 
         <div class="blessing" id="blessing-box" role="status" aria-live="polite" hidden>
           <p class="blessing__quote" id="blessing-quote">
-            Here is to twenty radiant years behind you, and a lifetime of health, laughter, and quiet mornings still ahead.
+            Here is to twenty radiant years behind you, and a lifetime of health, laughter, and unhurried mornings still ahead.
           </p>
           <p class="blessing__sub" id="blessing-sub">Happy 20th Anniversary, Mom &amp; Dad</p>
         </div>
@@ -236,22 +320,101 @@
     </section>
   </main>
 
-  <!-- Lightbox Modal -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
-    <div class="lightbox__panel">
-      <button class="lightbox__close" id="lightbox-close" type="button" aria-label="Close photo view">&times;</button>
-      <img class="lightbox__img" id="lightbox-img" src="./assets/parents.jpg" alt="">
-      <p class="lightbox__caption" id="lightbox-caption"></p>
-    </div>
-  </div>
-
-  <!-- 5. Minimal Footer -->
+  <!-- Minimal Footer -->
   <footer class="site-footer">
     <div class="wrap site-footer__inner">
       <p class="site-footer__signoff" id="footer-signoff">With all my love &mdash; Kaushik</p>
       <p class="site-footer__date" id="footer-date">20th Wedding Anniversary</p>
     </div>
   </footer>
+
+  <!-- Mobile Floating Bottom Navigation Pill -->
+  <nav class="bottom-nav" id="bottom-nav" aria-label="Quick section navigation">
+    <a class="bottom-nav__item is-active" href="#hero" data-nav="hero">Home</a>
+    <a class="bottom-nav__item" href="#letter" data-nav="letter">Letter</a>
+    <a class="bottom-nav__item" href="#shuffle" data-nav="shuffle">Shuffle</a>
+    <a class="bottom-nav__item" href="#gallery" data-nav="gallery">Gallery</a>
+  </nav>
+
+  <!-- Full-Screen Touch Lightbox -->
+  <div class="modal-backdrop lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+    <div class="lightbox__topbar">
+      <span class="lightbox__counter" id="lightbox-counter">1 / 37</span>
+      <div class="lightbox__top-actions">
+        <a class="icon-btn" id="lightbox-download" href="./assets/parents.jpg" download aria-label="Download photo">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <button class="icon-btn" id="lightbox-close" type="button" aria-label="Close lightbox">&times;</button>
+      </div>
+    </div>
+
+    <div class="lightbox__stage" id="lightbox-stage">
+      <button class="lightbox__arrow lightbox__arrow--prev" id="lightbox-prev" type="button" aria-label="Previous photo">&#8249;</button>
+      <img class="lightbox__img" id="lightbox-img" src="./assets/parents.jpg" alt="">
+      <button class="lightbox__arrow lightbox__arrow--next" id="lightbox-next" type="button" aria-label="Next photo">&#8250;</button>
+    </div>
+
+    <div class="lightbox__footer">
+      <span class="lightbox__cat" id="lightbox-cat">Travel</span>
+      <p class="lightbox__caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- Cinematic Story Mode Slideshow -->
+  <div class="modal-backdrop story-modal" id="story-modal" role="dialog" aria-modal="true" aria-label="Story Mode Slideshow" hidden>
+    <div class="story__progress-track" aria-hidden="true">
+      <div class="story__progress-fill" id="story-progress"></div>
+    </div>
+
+    <div class="story__topbar">
+      <span class="story__counter" id="story-counter">1 / 18</span>
+      <button class="icon-btn" id="story-close" type="button" aria-label="Close Story Mode">&times;</button>
+    </div>
+
+    <div class="story__stage">
+      <img class="story__img" id="story-img" src="./assets/parents.jpg" alt="">
+      <div class="story__scrim" aria-hidden="true"></div>
+      <div class="story__caption-box">
+        <span class="story__tag" id="story-tag">Featured Memory</span>
+        <p class="story__caption" id="story-caption"></p>
+      </div>
+    </div>
+
+    <div class="story__controls">
+      <button class="story-ctrl-btn" id="story-prev" type="button" aria-label="Previous slide">Prev</button>
+      <button class="story-ctrl-btn story-ctrl-btn--primary" id="story-toggle" type="button">Pause</button>
+      <button class="story-ctrl-btn" id="story-speed" type="button" aria-label="Toggle playback speed">1x</button>
+      <button class="story-ctrl-btn" id="story-next" type="button" aria-label="Next slide">Next</button>
+    </div>
+  </div>
+
+  <!-- Video Moment Modal -->
+  <div class="modal-backdrop video-modal" id="video-modal" role="dialog" aria-modal="true" aria-labelledby="video-modal-title" hidden>
+    <div class="video-modal__panel">
+      <div class="video-modal__head">
+        <p class="video-modal__title" id="video-modal-title">Across the Backwaters Together</p>
+        <button class="icon-btn icon-btn--dark" id="video-close" type="button" aria-label="Close video">&times;</button>
+      </div>
+      <div class="video-modal__frame">
+        <video
+          id="anniversary-video"
+          src="./assets/video/anniversary-clip.mp4"
+          poster="./assets/video/anniversary-poster.jpg"
+          playsinline
+          preload="metadata"
+        ></video>
+      </div>
+      <div class="video-modal__controls">
+        <button class="story-ctrl-btn story-ctrl-btn--dark" id="video-play-toggle" type="button">Play</button>
+        <div class="video-modal__bar" aria-hidden="true">
+          <div class="video-modal__fill" id="video-progress"></div>
+        </div>
+        <button class="story-ctrl-btn story-ctrl-btn--dark" id="video-mute-toggle" type="button">Unmute</button>
+      </div>
+    </div>
+  </div>
 
   <script src="./config.js"></script>
   <script src="./app.js"></script>
