@@ -1,42 +1,69 @@
 /**
  * ============================================================================
  *  ANNIVERSARY PAGE CONFIGURATION
- *  Edit any of the fields below to personalize names, year, message, and photo.
- *  To swap the photo, replace the file at ./assets/parents.jpg (or update photoSrc).
+ *  Edit any of the fields below to personalize names, years, copy, or photos.
  * ============================================================================
  */
 window.ANNIVERSARY_CONFIG = {
-  // Set a number (e.g. 25) to show "Celebrating 25 Years Together",
-  // or leave as null / "" to show "Happy Anniversary".
-  anniversaryYears: null,
+  // Eyebrow milestone text above the main heading
+  eyebrowText: "Celebrating 20 Years of Love & Togetherness • 2004 – 2024",
 
-  // Custom eyebrow override (leave "" to auto-generate from anniversaryYears).
-  eyebrowText: "",
+  // Main display headline & personal subtitle
+  heroHeading: "Happy 20th Anniversary, Mom & Dad!",
+  heroSubtitle: "With all my love, Kaushik",
 
-  // Parents' names shown in the main heading ("Happy Anniversary, ...").
-  parentsNames: "Mom & Dad",
+  // Hero portrait photo
+  heroPhotoSrc: "./assets/parents.jpg",
+  heroPhotoAlt: "Mom and Dad smiling together at the maritime heritage museum",
 
-  // Path to your parents' photo (replace ./assets/parents.jpg when ready).
-  photoSrc: "./assets/parents.jpg",
-  photoAlt: "Portrait of Mom and Dad together",
+  // Highlight quote banner underneath the framed hero portrait
+  quoteBanner:
+    "Twenty years of laughter, sacrifices, and unconditional love. You built our world.",
 
   // Heartfelt letter card content
-  letterSalutation: "Dear Mom & Dad,",
+  letterSalutation: "To my dearest Mom & Dad —",
   letterParagraphs: [
-    "Every year together writes a quieter, deeper kind of love story—one built not just on big milestones, but on a thousand ordinary mornings, shared laughter across the table, and the steady way you have always stood beside each other.",
-    "Thank you for turning our house into a warm, welcoming home, and for teaching us by example what patience, kindness, and lifelong partnership truly look like.",
-    "May the years ahead bring you unhurried mornings, good health, new memories to treasure, and every bit of joy you have so generously given to all of us."
+    "Today marks 20 years of your beautiful journey together. Thank you for showing me what true partnership, devotion, and boundless love look like. I am so incredibly grateful and happy to be your son. Here's to twenty years and a lifetime more!"
   ],
-  letterClosing: "With endless gratitude and love,",
+  letterClosing: "— With all my love, Kaushik",
 
-  // Interactive celebration button & bonus blessing revealed on click
-  toastButtonLabel: "Send a Toast",
-  toastCelebratedLabel: "Raise Another Glass",
+  // Four-photo memories gallery ("Two Decades of Memories")
+  memoriesHeading: "Two Decades of Memories",
+  memories: [
+    {
+      src: "./assets/parents.jpg",
+      alt: "Mom and Dad standing together beside a wooden ship model at the museum",
+      caption: "Exploring Together",
+      position: "center 20%"
+    },
+    {
+      src: "./assets/parents-flight.jpg",
+      alt: "Mom and Dad smiling together on a flight",
+      caption: "Our Travel Adventures",
+      position: "center top"
+    },
+    {
+      src: "./assets/parents-meal.jpg",
+      alt: "Mom and Dad enjoying a traditional banana leaf meal together",
+      caption: "Cherished Everyday Meals",
+      position: "center 28%"
+    },
+    {
+      src: "./assets/parents-airport.jpg",
+      alt: "Mom and Dad smiling side by side at the airport",
+      caption: "Always Side by Side",
+      position: "center 22%"
+    }
+  ],
+
+  // Interactive celebration button & bonus blessing revealed on tap
+  toastButtonLabel: "Tap to Celebrate",
+  toastCelebratedLabel: "Celebrate Again",
   bonusQuote:
-    "Here is to the love that built our home, the laughter that fills it, and all the bright years still waiting ahead of you.",
-  bonusSubnote: "Cheers to the two of you — today and always.",
+    "Here is to twenty radiant years behind you, and a lifetime of health, laughter, and quiet mornings still ahead.",
+  bonusSubnote: "Happy 20th Anniversary, Mom & Dad",
 
-  // Minimal footer sign-off and date
-  signOff: "With all our love — Your Family",
-  dateLabel: "December 14, 2026"
+  // Minimal footer
+  signOff: "With all my love — Kaushik",
+  dateLabel: "20th Wedding Anniversary"
 };

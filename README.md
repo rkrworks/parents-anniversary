@@ -1,9 +1,12 @@
 # Parents Wedding Anniversary Website
 
-A lightweight, mobile-first editorial keepsake built for Mom & Dad's wedding anniversary.
+A mobile-first editorial keepsake built for Mom & Dad's 20th wedding anniversary.
 
-## Personalizing Later
+## Photos Included
+- `assets/parents.jpg` — Hero gilded portrait & "Exploring Together" memory card (also used as the WhatsApp/Open Graph preview image)
+- `assets/parents-flight.jpg` — "Our Travel Adventures" memory card
+- `assets/parents-meal.jpg` — "Cherished Everyday Meals" memory card
+- `assets/parents-airport.jpg` — "Always Side by Side" memory card
 
-1. **Swap the photo:** Replace `assets/parents.jpg` with your parents' photo (keep the filename `parents.jpg` so the page and WhatsApp/Open Graph preview image automatically update).
-2. **Edit text, names, or anniversary year:** Open `config.js` and edit the `ANNIVERSARY_CONFIG` object at the top of the file.
-3. **Redeploy:** Run `vercel --prod` (or push to GitHub if connected to Vercel).
+## Editing Text
+Open `config.js` and edit the `ANNIVERSARY_CONFIG` object at the top of the file, then commit and push to `main` (or run `vercel --prod`).

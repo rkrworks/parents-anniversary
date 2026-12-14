@@ -8,35 +8,41 @@
   // --------------------------------------------------------------------------
   function hydrateContent() {
     var eyebrowEl = document.getElementById("hero-eyebrow");
-    var namesEl = document.getElementById("parents-names");
+    var headingEl = document.getElementById("hero-heading");
+    var subtitleEl = document.getElementById("hero-subtitle");
     var photoEl = document.getElementById("hero-photo");
+    var quoteBannerEl = document.getElementById("quote-banner");
     var salutationEl = document.getElementById("letter-salutation");
     var bodyEl = document.getElementById("letter-body");
     var closingEl = document.getElementById("letter-closing");
+    var memoriesHeadingEl = document.getElementById("memories-heading");
+    var memoriesGridEl = document.getElementById("memories-grid");
     var toastLabelEl = document.getElementById("toast-button-label");
     var quoteEl = document.getElementById("blessing-quote");
     var subEl = document.getElementById("blessing-sub");
     var signOffEl = document.getElementById("footer-signoff");
     var dateEl = document.getElementById("footer-date");
 
-    if (eyebrowEl) {
-      if (cfg.eyebrowText && cfg.eyebrowText.trim()) {
-        eyebrowEl.textContent = cfg.eyebrowText.trim();
-      } else if (cfg.anniversaryYears !== null && cfg.anniversaryYears !== "" && cfg.anniversaryYears !== undefined) {
-        eyebrowEl.textContent = "Celebrating " + String(cfg.anniversaryYears).trim() + " Years Together";
-      } else {
-        eyebrowEl.textContent = "Happy Anniversary";
-      }
+    if (eyebrowEl && cfg.eyebrowText) {
+      eyebrowEl.textContent = cfg.eyebrowText;
     }
 
-    if (namesEl && cfg.parentsNames) {
-      namesEl.textContent = cfg.parentsNames;
-      document.title = "Happy Anniversary, " + cfg.parentsNames;
+    if (headingEl && cfg.heroHeading) {
+      headingEl.textContent = cfg.heroHeading;
+      document.title = cfg.heroHeading;
+    }
+
+    if (subtitleEl && cfg.heroSubtitle) {
+      subtitleEl.textContent = cfg.heroSubtitle;
     }
 
     if (photoEl) {
-      if (cfg.photoSrc) photoEl.src = cfg.photoSrc;
-      if (cfg.photoAlt) photoEl.alt = cfg.photoAlt;
+      if (cfg.heroPhotoSrc) photoEl.src = cfg.heroPhotoSrc;
+      if (cfg.heroPhotoAlt) photoEl.alt = cfg.heroPhotoAlt;
+    }
+
+    if (quoteBannerEl && cfg.quoteBanner) {
+      quoteBannerEl.textContent = cfg.quoteBanner;
     }
 
     if (salutationEl && cfg.letterSalutation) {
@@ -54,6 +60,42 @@
 
     if (closingEl && cfg.letterClosing) {
       closingEl.textContent = cfg.letterClosing;
+    }
+
+    if (memoriesHeadingEl && cfg.memoriesHeading) {
+      memoriesHeadingEl.textContent = cfg.memoriesHeading;
+    }
+
+    if (memoriesGridEl && Array.isArray(cfg.memories) && cfg.memories.length > 0) {
+      memoriesGridEl.innerHTML = "";
+      cfg.memories.forEach(function (item, index) {
+        var btn = document.createElement("button");
+        btn.className = "memory-card";
+        btn.type = "button";
+        btn.setAttribute("data-index", String(index));
+
+        var media = document.createElement("div");
+        media.className = "memory-card__media";
+
+        var img = document.createElement("img");
+        img.className = "memory-card__img";
+        img.src = item.src;
+        img.alt = item.alt || item.caption || "";
+        img.loading = "lazy";
+        img.decoding = "async";
+        if (item.position) {
+          img.style.objectPosition = item.position;
+        }
+
+        var cap = document.createElement("span");
+        cap.className = "memory-card__caption";
+        cap.textContent = item.caption || "";
+
+        media.appendChild(img);
+        btn.appendChild(media);
+        btn.appendChild(cap);
+        memoriesGridEl.appendChild(btn);
+      });
     }
 
     if (toastLabelEl && cfg.toastButtonLabel) {
@@ -89,7 +131,57 @@
   }
 
   // --------------------------------------------------------------------------
-  // 3. Lightweight Champagne-Gold & Ivory Canvas Confetti
+  // 3. Memory Photo Lightbox
+  // --------------------------------------------------------------------------
+  function setupLightbox() {
+    var grid = document.getElementById("memories-grid");
+    var lightbox = document.getElementById("lightbox");
+    var lbImg = document.getElementById("lightbox-img");
+    var lbCaption = document.getElementById("lightbox-caption");
+    var lbClose = document.getElementById("lightbox-close");
+    if (!grid || !lightbox || !lbImg || !lbCaption || !lbClose) return;
+
+    var lastFocused = null;
+
+    function openLightbox(item) {
+      lastFocused = document.activeElement;
+      lbImg.src = item.src;
+      lbImg.alt = item.alt || item.caption || "";
+      lbCaption.textContent = item.caption || "";
+      lightbox.removeAttribute("hidden");
+      lbClose.focus();
+    }
+
+    function closeLightbox() {
+      lightbox.setAttribute("hidden", "");
+      if (lastFocused && typeof lastFocused.focus === "function") {
+        lastFocused.focus();
+      }
+    }
+
+    grid.addEventListener("click", function (ev) {
+      var card = ev.target.closest(".memory-card");
+      if (!card) return;
+      var idx = Number(card.getAttribute("data-index"));
+      var memories = cfg.memories || [];
+      if (memories[idx]) {
+        openLightbox(memories[idx]);
+      }
+    });
+
+    lbClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", function (ev) {
+      if (ev.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && !lightbox.hasAttribute("hidden")) {
+        closeLightbox();
+      }
+    });
+  }
+
+  // --------------------------------------------------------------------------
+  // 4. Lightweight Champagne-Gold & Ivory Canvas Confetti
   // --------------------------------------------------------------------------
   var canvas = document.getElementById("confetti-canvas");
   var ctx = canvas ? canvas.getContext("2d") : null;
@@ -97,12 +189,12 @@
   var rafId = null;
 
   var CONFETTI_COLORS = [
-    "#C5A059", // Champagne gold
-    "#D8B979", // Soft gold shimmer
-    "#9E7B36", // Deep antique gold
-    "#FFFDF9", // Warm ivory
-    "#EFE7D8", // Cream parchment
-    "#B5786B"  // Muted rose / terracotta
+    "#C5A059",
+    "#E4CA8E",
+    "#96722E",
+    "#FFFDF9",
+    "#EFE7D8",
+    "#B5786B"
   ];
 
   function resizeCanvas() {
@@ -117,12 +209,12 @@
     if (!canvas || !ctx) return;
     resizeCanvas();
 
-    var count = window.innerWidth < 640 ? 48 : 72;
+    var count = window.innerWidth < 640 ? 52 : 78;
     for (var i = 0; i < count; i++) {
-      var angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.45;
-      var speed = 4.5 + Math.random() * 7.5;
+      var angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.5;
+      var speed = 4.5 + Math.random() * 8;
       particles.push({
-        x: originX + (Math.random() - 0.5) * 32,
+        x: originX + (Math.random() - 0.5) * 36,
         y: originY,
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed - 1.5,
@@ -135,7 +227,7 @@
         color: CONFETTI_COLORS[i % CONFETTI_COLORS.length],
         alpha: 1,
         life: 0,
-        maxLife: 110 + Math.random() * 50
+        maxLife: 115 + Math.random() * 50
       });
     }
 
@@ -151,7 +243,7 @@
     for (var i = particles.length - 1; i >= 0; i--) {
       var p = particles[i];
       p.life += 1;
-      p.vy += 0.14; // gentle gravity
+      p.vy += 0.14;
       p.vx *= 0.992;
       p.x += p.vx;
       p.y += p.vy;
@@ -185,7 +277,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // 4. Interactive Celebration Button
+  // 5. Interactive Celebration Button
   // --------------------------------------------------------------------------
   function setupCelebration() {
     var btn = document.getElementById("toast-button");
@@ -209,7 +301,6 @@
       }
 
       btn.setAttribute("aria-expanded", "true");
-      btn.classList.add("is-celebrated");
       if (btnLabel && cfg.toastCelebratedLabel) {
         btnLabel.textContent = cfg.toastCelebratedLabel;
       }
@@ -220,5 +311,6 @@
 
   hydrateContent();
   runEntrance();
+  setupLightbox();
   setupCelebration();
 })();

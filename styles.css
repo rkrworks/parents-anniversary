@@ -1,27 +1,27 @@
 /* ==========================================================================
    Wedding Anniversary Editorial Keepsake
-   Palette: Alabaster (#FAF7F2), Espresso (#1F1A17), Champagne Gold (#C5A059),
-            Muted Rose/Terracotta (#B5786B)
+   Palette: Alabaster (#FAF7F2), Ivory (#FFFDF9), Parchment (#F2ECE1),
+            Espresso (#1F1A17), Champagne Gold (#C5A059), Muted Terracotta (#B5786B)
    ========================================================================== */
 
 :root {
   --bg: #FAF7F2;
   --surface: #FFFDF9;
-  --surface-tint: #F4EFE6;
+  --surface-tint: #F2ECE1;
   --ink: #1F1A17;
   --muted: #5C534C;
   --gold: #C5A059;
+  --gold-light: #E8D29D;
   --gold-deep: #96722E;
   --terracotta: #B5786B;
-  --terracotta-soft: rgba(181, 120, 107, 0.22);
   --hairline: rgba(31, 26, 23, 0.11);
   --hairline-gold: rgba(197, 160, 89, 0.36);
 
   --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  --wrap-max: 760px;
-  --gut: clamp(20px, 5vw, 48px);
+  --wrap-max: 720px;
+  --gut: clamp(18px, 5vw, 40px);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -45,7 +45,7 @@ body {
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 16px;
-  line-height: 1.7;
+  line-height: 1.65;
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -67,7 +67,7 @@ button {
   position: absolute;
   left: -9999px;
   top: 12px;
-  z-index: 100;
+  z-index: 120;
   padding: 10px 16px;
   background: var(--ink);
   color: var(--bg);
@@ -83,7 +83,7 @@ button {
   outline-offset: 2px;
 }
 
-/* Shared container so all left & right edges stay aligned */
+/* Shared container for equal left/right edges */
 .wrap {
   width: min(100% - 2 * var(--gut), var(--wrap-max));
   margin-inline: auto;
@@ -96,7 +96,7 @@ button {
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 50;
+  z-index: 60;
 }
 
 /* ==========================================================================
@@ -108,125 +108,196 @@ button {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding-top: clamp(28px, 5dvh, 52px);
+  padding-top: clamp(22px, 4dvh, 44px);
   padding-bottom: clamp(20px, 3.5dvh, 36px);
   position: relative;
 }
 
-.hero__inner {
+.hero__shell {
+  position: relative;
   flex: 1 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: clamp(18px, 3dvh, 30px);
+  padding-top: 8px;
+}
+
+/* Delicate top corner filigree ornaments */
+.corner-ornament {
+  position: absolute;
+  top: 0;
+  width: clamp(44px, 9vw, 68px);
+  height: clamp(44px, 9vw, 68px);
+  color: var(--gold);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.corner-ornament--left {
+  left: 0;
+}
+
+.corner-ornament--right {
+  right: 0;
+  transform: scaleX(-1);
+}
+
+.hero__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  max-width: 96%;
+  margin-bottom: clamp(14px, 2.5dvh, 22px);
 }
 
 .eyebrow {
   margin: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
   font-family: var(--font-sans);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.18em;
+  font-size: clamp(10.5px, 2.5vw, 12px);
+  font-weight: 500;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--gold-deep);
-}
-
-.eyebrow::before,
-.eyebrow::after {
-  content: "";
-  display: inline-block;
-  width: 24px;
-  height: 1px;
-  background: var(--hairline-gold);
-}
-
-/* Fine-art print frame */
-.photo-mat {
-  width: min(100%, 460px);
-  background: var(--surface);
-  padding: clamp(10px, 2vw, 16px);
-  border: 1px solid var(--hairline);
-  border-radius: 3px;
-  box-shadow:
-    0 18px 46px -22px rgba(31, 26, 23, 0.22),
-    0 2px 8px rgba(31, 26, 23, 0.05);
-  position: relative;
-}
-
-.photo-mat::after {
-  content: "";
-  position: absolute;
-  inset: 5px;
-  border: 1px solid rgba(197, 160, 89, 0.2);
-  pointer-events: none;
-  border-radius: 2px;
-}
-
-.photo-frame {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  max-height: 44dvh;
-  overflow: hidden;
-  background-color: var(--surface-tint);
-  position: relative;
-}
-
-/* Warm subtle archival undertone without obscuring natural skin tones */
-.photo-frame::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to bottom,
-    rgba(197, 160, 89, 0.03),
-    rgba(31, 26, 23, 0.06)
-  );
-  pointer-events: none;
-}
-
-.photo-frame__img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-  transform: scale(1);
-  transition: transform 0.9s var(--ease-out);
+  color: var(--muted);
+  line-height: 1.45;
+  text-wrap: balance;
 }
 
 .hero__heading {
   margin: 0;
-  max-width: 18ch;
+  max-width: 21ch;
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(2.35rem, 7.2vw, 4.1rem);
+  font-weight: 600;
+  font-size: clamp(2.05rem, 6.4vw, 3.35rem);
   line-height: 1.06;
   letter-spacing: -0.02em;
   color: var(--ink);
   text-wrap: balance;
 }
 
-/* Subtle scroll cue at bottom of hero */
+.hero__subtitle {
+  margin: 2px 0 0;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* Gilded museum frame + subtle botanical line art behind corners */
+.hero__frame-stage {
+  position: relative;
+  width: min(100%, 400px);
+  margin-inline: auto;
+  padding: clamp(6px, 2vw, 12px);
+}
+
+.botanical-sprig {
+  position: absolute;
+  pointer-events: none;
+  color: #AE956C;
+  opacity: 0.58;
+  z-index: 0;
+}
+
+.botanical-sprig--tr {
+  top: -28px;
+  right: -30px;
+  width: clamp(112px, 26vw, 154px);
+  height: auto;
+}
+
+.botanical-sprig--bl {
+  bottom: -28px;
+  left: -30px;
+  width: clamp(112px, 26vw, 154px);
+  height: auto;
+  transform: rotate(180deg);
+}
+
+.gilded-frame {
+  position: relative;
+  z-index: 1;
+  padding: clamp(8px, 2vw, 11px);
+  background: linear-gradient(
+    135deg,
+    #E2CB92 0%,
+    #B0893D 28%,
+    #D6BA7A 52%,
+    #9C742B 78%,
+    #DFC588 100%
+  );
+  border-radius: 2px;
+  box-shadow:
+    0 20px 44px -18px rgba(31, 26, 23, 0.34),
+    0 4px 12px rgba(31, 26, 23, 0.12),
+    inset 0 1px 1px rgba(255, 253, 249, 0.55),
+    inset 0 -1px 2px rgba(68, 49, 14, 0.45);
+}
+
+.gilded-frame__bevel {
+  padding: 4px;
+  background: linear-gradient(135deg, #8A6623, #CEAE69);
+  border-radius: 1px;
+}
+
+.photo-frame {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 36dvh;
+  overflow: hidden;
+  background-color: var(--surface-tint);
+  border: 1px solid rgba(255, 253, 249, 0.65);
+}
+
+.photo-frame__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  transform: scale(1);
+  transition: transform 0.9s var(--ease-out);
+}
+
+/* Quote callout pill right under hero frame */
+.quote-banner {
+  width: min(100%, 540px);
+  margin: clamp(16px, 2.8dvh, 26px) auto 0;
+  padding: clamp(12px, 2.4vw, 16px) clamp(16px, 4vw, 26px);
+  background-color: var(--surface-tint);
+  border: 1px solid rgba(197, 160, 89, 0.24);
+  border-radius: 8px;
+}
+
+.quote-banner__text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.18rem, 3.5vw, 1.42rem);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.38;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+/* Subtle scroll cue */
 .scroll-cue {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  margin: clamp(14px, 2.5dvh, 24px) auto 0;
+  gap: 5px;
+  margin: clamp(14px, 2.2dvh, 22px) auto 0;
   text-decoration: none;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  padding: 6px 12px;
+  padding: 6px 14px;
   min-height: 44px;
   justify-content: center;
-  transition: color 180ms var(--ease-ui);
+  transition: color 160ms var(--ease-ui);
 }
 
 .scroll-cue:hover {
@@ -236,12 +307,12 @@ button {
 .scroll-cue:focus-visible {
   outline: 2px solid var(--gold-deep);
   outline-offset: 4px;
-  border-radius: 3px;
+  border-radius: 4px;
 }
 
 .scroll-cue__line {
   width: 1px;
-  height: 22px;
+  height: 18px;
   background: linear-gradient(to bottom, var(--gold), transparent);
   animation: cue-breathe 2.4s ease-in-out infinite;
 }
@@ -261,79 +332,144 @@ button {
    2. Heartfelt Message Card
    ========================================================================== */
 .letter-section {
-  padding-block: clamp(56px, 10dvh, 96px) clamp(40px, 7dvh, 72px);
+  padding-block: clamp(28px, 5dvh, 48px) clamp(24px, 4.5dvh, 42px);
 }
 
 .letter-card {
   background: var(--surface);
   border: 1px solid var(--hairline);
-  border-top: 2px solid var(--gold);
-  border-radius: 3px;
-  padding: clamp(28px, 6vw, 56px) clamp(22px, 6vw, 56px);
-  box-shadow: 0 14px 38px -24px rgba(31, 26, 23, 0.16);
-  position: relative;
-}
-
-.letter-card__ornament {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 24px;
-}
-
-.letter-card__rule {
-  height: 1px;
-  width: 36px;
-  background: var(--terracotta);
-  opacity: 0.55;
-}
-
-.letter-card__tag {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--terracotta);
+  border-radius: 10px;
+  padding: clamp(22px, 5vw, 38px) clamp(20px, 5vw, 40px);
+  box-shadow: 0 12px 32px -20px rgba(31, 26, 23, 0.16);
 }
 
 .letter-card__salutation {
-  margin: 0 0 20px;
-  font-family: var(--font-display);
-  font-size: clamp(1.65rem, 4.5vw, 2.25rem);
-  font-weight: 500;
-  font-style: italic;
-  line-height: 1.2;
+  margin: 0 0 14px;
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 2.6vw, 1.08rem);
+  font-weight: 600;
   color: var(--ink);
 }
 
 .letter-card__body {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  max-width: 58ch;
+  gap: 14px;
 }
 
 .letter-card__body p {
   margin: 0;
-  font-size: clamp(1rem, 2.4vw, 1.0625rem);
-  line-height: 1.78;
+  font-size: clamp(0.95rem, 2.3vw, 1.02rem);
+  line-height: 1.72;
   color: var(--ink);
 }
 
 .letter-card__closing {
-  margin: 28px 0 0;
+  margin: 18px 0 0;
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: 1.25rem;
   font-style: italic;
   font-weight: 500;
   color: var(--muted);
 }
 
 /* ==========================================================================
-   3. Interactive Celebration Moment
+   3. Two Decades of Memories Gallery
+   ========================================================================== */
+.memories-section {
+  padding-block: clamp(18px, 3.5dvh, 32px) clamp(28px, 5dvh, 48px);
+}
+
+.memories__heading {
+  margin: 0 0 18px;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 4.5vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.memories-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .memories-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+}
+
+.memory-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  padding: 8px 8px 12px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  box-shadow: 0 8px 22px -18px rgba(31, 26, 23, 0.22);
+  cursor: pointer;
+  transition:
+    transform 180ms var(--ease-ui),
+    border-color 180ms var(--ease-ui),
+    box-shadow 180ms var(--ease-ui);
+}
+
+.memory-card__media {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--surface-tint);
+}
+
+.memory-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms var(--ease-out);
+}
+
+.memory-card__caption {
+  margin: 10px 4px 0;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.32;
+  color: var(--ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .memory-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--hairline-gold);
+    box-shadow: 0 14px 28px -18px rgba(31, 26, 23, 0.28);
+  }
+
+  .memory-card:hover .memory-card__img {
+    transform: scale(1.03);
+  }
+}
+
+.memory-card:active {
+  transform: scale(0.985);
+}
+
+.memory-card:focus-visible {
+  outline: 2px solid var(--gold-deep);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   4. Interactive Celebration Moment
    ========================================================================== */
 .celebrate-section {
-  padding-block: clamp(24px, 5dvh, 44px) clamp(56px, 10dvh, 96px);
+  padding-block: clamp(10px, 2.5dvh, 20px) clamp(44px, 7dvh, 72px);
   text-align: center;
 }
 
@@ -341,7 +477,7 @@ button {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 24px;
+  gap: 20px;
 }
 
 .toast-btn {
@@ -349,45 +485,41 @@ button {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-height: 48px;
-  min-width: 210px;
-  padding: 13px 28px;
-  background-color: var(--ink);
-  color: var(--bg);
-  border: 1px solid var(--ink);
-  border-radius: 3px;
+  min-height: 50px;
+  min-width: 224px;
+  padding: 13px 30px;
+  background: linear-gradient(180deg, #EAD5A1 0%, #CEA858 100%);
+  color: var(--ink);
+  border: 1px solid #B58F3E;
+  border-radius: 999px;
   font-family: var(--font-sans);
   font-size: 15px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   cursor: pointer;
+  box-shadow:
+    0 12px 24px -14px rgba(150, 114, 46, 0.65),
+    inset 0 1px 0 rgba(255, 253, 249, 0.6);
   transition:
-    background-color 160ms var(--ease-ui),
-    border-color 160ms var(--ease-ui),
-    color 160ms var(--ease-ui),
-    transform 120ms var(--ease-ui),
-    box-shadow 160ms var(--ease-ui);
+    transform 140ms var(--ease-ui),
+    box-shadow 160ms var(--ease-ui),
+    filter 160ms var(--ease-ui);
 }
 
-.toast-btn__dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background-color: var(--gold);
+.toast-btn__icon {
+  width: 18px;
+  height: 18px;
   flex-shrink: 0;
-  transition: transform 200ms var(--ease-out);
+  color: var(--ink);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .toast-btn:hover {
-    background-color: #2D2520;
-    border-color: var(--gold);
     transform: translateY(-1px);
-    box-shadow: 0 10px 24px -14px rgba(31, 26, 23, 0.38);
-  }
-
-  .toast-btn:hover .toast-btn__dot {
-    transform: scale(1.25);
+    filter: brightness(1.03);
+    box-shadow:
+      0 16px 28px -14px rgba(150, 114, 46, 0.72),
+      inset 0 1px 0 rgba(255, 253, 249, 0.7);
   }
 }
 
@@ -400,25 +532,12 @@ button {
   outline-offset: 3px;
 }
 
-.toast-btn.is-celebrated {
-  background-color: var(--surface);
-  color: var(--ink);
-  border-color: var(--gold);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .toast-btn.is-celebrated:hover {
-    background-color: var(--surface-tint);
-    border-color: var(--gold-deep);
-  }
-}
-
 .blessing {
   max-width: 52ch;
-  padding: 24px 26px;
-  background: var(--surface-tint);
+  padding: 20px 24px;
+  background: var(--surface);
   border: 1px solid var(--hairline-gold);
-  border-radius: 3px;
+  border-radius: 10px;
   opacity: 0;
   transform: translateY(10px);
   transition:
@@ -438,27 +557,94 @@ button {
 .blessing__quote {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.35rem, 3.8vw, 1.7rem);
+  font-size: clamp(1.25rem, 3.6vw, 1.55rem);
   font-style: italic;
   font-weight: 500;
-  line-height: 1.42;
+  line-height: 1.4;
   color: var(--ink);
 }
 
 .blessing__sub {
-  margin: 12px 0 0;
+  margin: 10px 0 0;
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--terracotta);
 }
 
 /* ==========================================================================
-   4. Minimal Footer
+   5. Lightbox Modal for Memory Photos
+   ========================================================================== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(31, 26, 23, 0.82);
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox__panel {
+  width: min(100%, 620px);
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 12px 12px 18px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  position: relative;
+}
+
+.lightbox__close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: rgba(250, 247, 242, 0.94);
+  color: var(--ink);
+  font-size: 22px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.lightbox__close:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.lightbox__img {
+  width: 100%;
+  max-height: 72dvh;
+  object-fit: contain;
+  border-radius: 6px;
+  background: var(--surface-tint);
+}
+
+.lightbox__caption {
+  margin: 14px 8px 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   6. Minimal Footer
    ========================================================================== */
 .site-footer {
-  padding-block: 32px clamp(36px, 6dvh, 52px);
+  padding-block: 26px clamp(32px, 5dvh, 44px);
   border-top: 1px solid var(--hairline);
 }
 
@@ -467,13 +653,13 @@ button {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 6px;
+  gap: 4px;
 }
 
 .site-footer__signoff {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: 1.3rem;
   font-weight: 500;
   color: var(--ink);
 }
@@ -491,14 +677,14 @@ button {
    ========================================================================== */
 html.js-enabled .reveal {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(12px);
   transition:
-    opacity 680ms var(--ease-out),
-    transform 680ms var(--ease-out);
+    opacity 640ms var(--ease-out),
+    transform 640ms var(--ease-out);
 }
 
 html.js-enabled .reveal-photo .photo-frame__img {
-  transform: scale(1.04);
+  transform: scale(1.035);
 }
 
 html.is-ready .reveal {
@@ -511,29 +697,28 @@ html.is-ready .reveal-photo .photo-frame__img {
 }
 
 html.is-ready .reveal-d1 {
-  transition-delay: 80ms;
+  transition-delay: 60ms;
 }
 
 html.is-ready .reveal-d2 {
-  transition-delay: 180ms;
+  transition-delay: 150ms;
 }
 
 html.is-ready .reveal-d3 {
-  transition-delay: 280ms;
+  transition-delay: 240ms;
 }
 
 html.is-ready .reveal-d4 {
-  transition-delay: 380ms;
+  transition-delay: 330ms;
 }
 
-/* Desktop refinements */
 @media (min-width: 768px) {
-  .photo-mat {
-    width: min(100%, 520px);
+  .hero__frame-stage {
+    width: min(100%, 460px);
   }
 
   .photo-frame {
-    max-height: 48dvh;
+    max-height: 40dvh;
   }
 
   .site-footer__inner {
@@ -555,7 +740,8 @@ html.is-ready .reveal-d4 {
   .reveal-photo .photo-frame__img,
   .blessing,
   .toast-btn,
-  .toast-btn__dot,
+  .memory-card,
+  .memory-card__img,
   .scroll-cue__line {
     transition: none !important;
     animation: none !important;
