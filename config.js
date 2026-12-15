@@ -6,11 +6,11 @@
  */
 window.ANNIVERSARY_CONFIG = {
   // Eyebrow milestone text above the main heading
-  eyebrowText: "Celebrating 20 Years of Love & Togetherness • 2004 – 2024",
+  eyebrowText: "Celebrating 20 Years of Love & Togetherness • 2006 – 2026",
 
   // Main display headline & personal subtitle
   heroHeading: "Happy 20th Anniversary, Mom & Dad!",
-  heroSubtitle: "With all my love, Kaushik",
+  heroSubtitle: "With all our love, Kaushik & Diya",
 
   // Hero portrait photo
   heroPhotoSrc: "./assets/parents.jpg",
@@ -21,22 +21,22 @@ window.ANNIVERSARY_CONFIG = {
     "Twenty years of laughter, sacrifices, and unconditional love. You built our world.",
 
   // Wedding date used for the live "20 Years Together" counter (ISO format)
-  weddingDateISO: "2006-12-14T09:00:00",
+  weddingDateISO: "2006-12-15T00:00:00",
   funStats: [
     { value: "20", label: "Years of Partnership" },
-    { value: "7,300+", label: "Shared Mornings" },
+    { value: "7,305+", label: "Shared Mornings" },
     { value: "100s", label: "Banana-Leaf & Family Meals" },
     { value: "Endless", label: "Laughs Side by Side" }
   ],
 
   // Heartfelt letter inside the interactive wax-sealed envelope
-  letterSalutation: "To my dearest Mom & Dad —",
+  letterSalutation: "To our dearest Mom & Dad —",
   letterParagraphs: [
-    "Today marks 20 years of your beautiful journey together. Thank you for showing me what true partnership, devotion, and boundless love look like.",
+    "Today marks 20 years of your beautiful journey together. Thank you for showing us what true partnership, devotion, and boundless love look like.",
     "From quiet everyday meals and airport selfies to big milestones and celebrations, you have turned every ordinary moment into a warm memory for our family.",
-    "I am so incredibly grateful and happy to be your son. Here's to twenty years and a lifetime more!"
+    "We are so incredibly grateful and proud to be yours. Here's to twenty years and a lifetime more!"
   ],
-  letterClosing: "— With all my love, Kaushik",
+  letterClosing: "— With all our love, Kaushik & Diya",
 
   // Featured video moment (Kochi Water Metro clip)
   video: {
@@ -54,8 +54,8 @@ window.ANNIVERSARY_CONFIG = {
   bonusSubnote: "Happy 20th Anniversary, Mom & Dad",
 
   // Minimal footer
-  signOff: "With all my love — Kaushik",
-  dateLabel: "20th Wedding Anniversary",
+  signOff: "With all our love — Kaushik & Diya",
+  dateLabel: "15 Dec 2006 – 15 Dec 2026 • 20th Anniversary",
 
   // Curated Gallery (37 photos: 4 existing + 33 curated from family albums)
   // Categories: "Classic" | "Travel" | "Candid & Funny" | "Family"

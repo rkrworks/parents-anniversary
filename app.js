@@ -88,8 +88,8 @@
     var minsEl = document.getElementById("cnt-mins");
     if (!yearsEl || !daysEl || !hoursEl || !minsEl) return;
 
-    var start = new Date(cfg.weddingDateISO || "2006-12-14T09:00:00");
-    if (isNaN(start.getTime())) start = new Date("2006-12-14T09:00:00");
+    var start = new Date(cfg.weddingDateISO || "2006-12-15T00:00:00");
+    if (isNaN(start.getTime())) start = new Date("2006-12-15T00:00:00");
 
     function pad(n) { return n < 10 ? "0" + n : String(n); }
 
