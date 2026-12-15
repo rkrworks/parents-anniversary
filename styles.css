@@ -1544,6 +1544,105 @@ button {
   background: var(--gold);
 }
 
+/* Secret Vault Modal */
+.vault-modal {
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.vault-modal__panel {
+  width: min(100%, 780px);
+  max-height: 88dvh;
+  overflow-y: auto;
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 14px;
+  border: 1px solid var(--hairline-gold);
+  padding: clamp(18px, 4vw, 28px);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+}
+
+.vault-modal__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.vault-modal__kicker {
+  margin: 0 0 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--terracotta-deep);
+}
+
+.vault-modal__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 4.5vw, 2rem);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.vault-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 640px) {
+  .vault-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.vault-card {
+  padding: 8px 8px 12px;
+  background: var(--bg);
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-ui), border-color 160ms var(--ease-ui);
+}
+
+.vault-card__media {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--surface-tint);
+}
+
+.vault-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.vault-card__caption {
+  margin: 10px 4px 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .vault-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--gold);
+  }
+}
+
+.vault-card:focus-visible { outline: 2px solid var(--gold-deep); outline-offset: 2px; }
+
 /* ==========================================================================
    Restrained Entrance Animations & Reduced Motion
    ========================================================================== */

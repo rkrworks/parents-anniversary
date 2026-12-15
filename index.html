@@ -288,7 +288,7 @@
         </div>
 
         <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Filter gallery photos by category">
-          <button class="filter-pill is-active" type="button" role="tab" aria-selected="true" data-filter="All">All (37)</button>
+          <button class="filter-pill is-active" type="button" role="tab" aria-selected="true" data-filter="All">All (34)</button>
           <button class="filter-pill" type="button" role="tab" aria-selected="false" data-filter="Candid & Funny">Candid &amp; Funny</button>
           <button class="filter-pill" type="button" role="tab" aria-selected="false" data-filter="Travel">Travel</button>
           <button class="filter-pill" type="button" role="tab" aria-selected="false" data-filter="Family">Family</button>
@@ -339,7 +339,7 @@
   <!-- Full-Screen Touch Lightbox -->
   <div class="modal-backdrop lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
     <div class="lightbox__topbar">
-      <span class="lightbox__counter" id="lightbox-counter">1 / 37</span>
+      <span class="lightbox__counter" id="lightbox-counter">1 / 34</span>
       <div class="lightbox__top-actions">
         <a class="icon-btn" id="lightbox-download" href="./assets/parents.jpg" download aria-label="Download photo">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -413,6 +413,20 @@
         </div>
         <button class="story-ctrl-btn story-ctrl-btn--dark" id="video-mute-toggle" type="button">Unmute</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Hidden Private Vault Modal (unlocked via typed code) -->
+  <div class="modal-backdrop vault-modal" id="vault-modal" role="dialog" aria-modal="true" aria-labelledby="vault-title" hidden>
+    <div class="vault-modal__panel">
+      <div class="vault-modal__head">
+        <div>
+          <p class="vault-modal__kicker">Private Moments</p>
+          <h2 class="vault-modal__title" id="vault-title">Just the Two of You</h2>
+        </div>
+        <button class="icon-btn icon-btn--dark" id="vault-close" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div class="vault-grid" id="vault-grid"></div>
     </div>
   </div>
 

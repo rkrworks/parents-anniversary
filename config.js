@@ -57,7 +57,7 @@ window.ANNIVERSARY_CONFIG = {
   signOff: "With all our love — Kaushik & Diya",
   dateLabel: "15 Dec 2006 – 15 Dec 2026 • 20th Anniversary",
 
-  // Curated Gallery (37 photos: 4 existing + 33 curated from family albums)
+  // Curated Gallery (34 public photos: 4 existing + 30 curated from family albums)
   // Categories: "Classic" | "Travel" | "Candid & Funny" | "Family"
   gallery: [
     {
@@ -129,16 +129,6 @@ window.ANNIVERSARY_CONFIG = {
       alt: "Mom and Dad seated together performing a traditional ceremony",
       position: "center 22%",
       featured: false
-    },
-    {
-      src: "./assets/gallery/memory-04.jpg",
-      width: 1280,
-      height: 960,
-      category: "Candid & Funny",
-      caption: "Quietly leaning in for a selfie",
-      alt: "Close-up candid selfie of Mom resting her head near Dad's shoulder",
-      position: "center 25%",
-      featured: true
     },
     {
       src: "./assets/gallery/memory-05.jpg",
@@ -239,26 +229,6 @@ window.ANNIVERSARY_CONFIG = {
       alt: "Mom and Dad standing side by side in a checked shirt and maroon saree",
       position: "center 20%",
       featured: false
-    },
-    {
-      src: "./assets/gallery/memory-15.jpg",
-      width: 1280,
-      height: 959,
-      category: "Classic",
-      caption: "Cozy evening selfie on the couch",
-      alt: "Mom and Dad smiling together during a relaxed evening at home",
-      position: "center 22%",
-      featured: false
-    },
-    {
-      src: "./assets/gallery/memory-16.jpg",
-      width: 1280,
-      height: 960,
-      category: "Candid & Funny",
-      caption: "Playful moment fixing the necklace",
-      alt: "Dad playfully helping Mom adjust her necklace in the living room",
-      position: "center 22%",
-      featured: true
     },
     {
       src: "./assets/gallery/memory-17.jpg",

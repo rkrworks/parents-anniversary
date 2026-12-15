@@ -726,12 +726,116 @@
     targets.forEach(function (t) { observer.observe(t); });
   }
 
+  // --------------------------------------------------------------------------
+  // 11. Secret Typed Cheat Code ("family") -> Private Moments Vault
+  // --------------------------------------------------------------------------
+  var vaultModal = document.getElementById("vault-modal");
+  var vaultGrid = document.getElementById("vault-grid");
+  var vaultCloseBtn = document.getElementById("vault-close");
+  var vaultFocusRestore = null;
+
+  var PRIVATE_VAULT = [
+    {
+      src: "./assets/vault/secret-01.jpg",
+      category: "Private Moment",
+      caption: "Quietly leaning in together",
+      alt: "Close-up selfie of Mom resting her head on Dad's shoulder"
+    },
+    {
+      src: "./assets/vault/secret-02.jpg",
+      category: "Private Moment",
+      caption: "Cozy evening on the couch",
+      alt: "Warm evening selfie of Mom and Dad resting together at home"
+    },
+    {
+      src: "./assets/vault/secret-03.jpg",
+      category: "Private Moment",
+      caption: "Sharing a sweet bite together",
+      alt: "Dad playfully feeding Mom a sweet bite in the living room"
+    }
+  ];
+
+  function openVault() {
+    if (!vaultModal || !vaultGrid) return;
+    vaultFocusRestore = document.activeElement;
+    vaultGrid.innerHTML = "";
+    PRIVATE_VAULT.forEach(function (item, idx) {
+      var btn = document.createElement("button");
+      btn.className = "vault-card";
+      btn.type = "button";
+      btn.setAttribute("data-vidx", String(idx));
+
+      var media = document.createElement("div");
+      media.className = "vault-card__media";
+      var img = document.createElement("img");
+      img.className = "vault-card__img";
+      img.src = item.src;
+      img.alt = item.alt;
+      img.decoding = "async";
+
+      var cap = document.createElement("p");
+      cap.className = "vault-card__caption";
+      cap.textContent = item.caption;
+
+      media.appendChild(img);
+      btn.appendChild(media);
+      btn.appendChild(cap);
+      vaultGrid.appendChild(btn);
+    });
+
+    vaultModal.removeAttribute("hidden");
+    if (vaultCloseBtn) vaultCloseBtn.focus();
+    triggerCelebrationBurst(window.innerWidth / 2, window.innerHeight * 0.45, true);
+  }
+
+  function closeVault() {
+    if (!vaultModal || !vaultGrid) return;
+    vaultModal.setAttribute("hidden", "");
+    vaultGrid.innerHTML = "";
+    if (vaultFocusRestore && typeof vaultFocusRestore.focus === "function") vaultFocusRestore.focus();
+  }
+
+  function setupSecretVault() {
+    if (!vaultModal || !vaultGrid) return;
+
+    var keyBuffer = "";
+    var SECRET = "family";
+
+    document.addEventListener("keydown", function (ev) {
+      if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+      var tag = ev.target && ev.target.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || (ev.target && ev.target.isContentEditable)) return;
+
+      if (ev.key && ev.key.length === 1 && /[a-z]/i.test(ev.key)) {
+        keyBuffer = (keyBuffer + ev.key.toLowerCase()).slice(-SECRET.length);
+        if (keyBuffer === SECRET) {
+          keyBuffer = "";
+          openVault();
+        }
+      }
+    });
+
+    vaultGrid.addEventListener("click", function (ev) {
+      var card = ev.target.closest(".vault-card");
+      if (!card) return;
+      var idx = Number(card.getAttribute("data-vidx"));
+      openLightbox(PRIVATE_VAULT, idx);
+    });
+
+    if (vaultCloseBtn) vaultCloseBtn.addEventListener("click", closeVault);
+    vaultModal.addEventListener("click", function (ev) {
+      if (ev.target === vaultModal) closeVault();
+    });
+  }
+
   function setupGlobalKeyboard() {
     document.addEventListener("keydown", function (ev) {
       if (lbModal && !lbModal.hasAttribute("hidden")) {
         if (ev.key === "Escape") closeLightbox();
         else if (ev.key === "ArrowLeft") stepLightbox(-1);
         else if (ev.key === "ArrowRight") stepLightbox(1);
+      } else if (vaultModal && !vaultModal.hasAttribute("hidden")) {
+        if (ev.key === "Escape") closeVault();
       } else if (storyModal && !storyModal.hasAttribute("hidden")) {
         if (ev.key === "Escape") closeStoryMode();
         else if (ev.key === "ArrowLeft") {
@@ -760,6 +864,7 @@
   setupVideoModal();
   setupCelebrateButton();
   setupBottomNavTracking();
+  setupSecretVault();
   setupGlobalKeyboard();
   window.addEventListener("resize", resizeCanvas);
 
